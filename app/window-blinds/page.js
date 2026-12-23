@@ -40,7 +40,7 @@ export default function CollectionPage() {
     <>
       {/* 1. PREMIUM HERO: full-bleed photo.
           Put your photo at public/images/hero.jpg. Until then the illustration in hero-fallback.svg shows. */}
-      <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden text-white">
+      <section className="relative isolate flex min-h-[88vh] flex-col overflow-hidden text-white">
         <div
           className="kenburns absolute inset-0 -z-20 bg-cover bg-position-[75%_center] md:bg-center"
           style={{ backgroundImage: "url('/images/hero.jpeg'), url('/images/hero-fallback.svg')" }}
@@ -49,30 +49,32 @@ export default function CollectionPage() {
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/90 via-night/55 to-night/10" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-night/80 via-transparent to-night/30" />
 
-        <div className="mx-auto w-full max-w-6xl px-5 pt-20 pb-40">
-          <p className="fade-up mb-5 flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-frost">
-            <span className="h-px w-10 bg-frost" />
-            India&apos;s Largest &amp; #1 Window Blinds Brand
-          </p>
-          <h1 className="fade-up max-w-3xl text-5xl leading-[1.05] font-semibold md:text-7xl" style={{ animationDelay: "0.15s" }}>
-            Where light meets <span className="text-frost">design.</span>
-          </h1>
-          <p className="fade-up mt-6 max-w-lg text-lg text-white/85" style={{ animationDelay: "0.3s" }}>
-            Premium window blinds for homes &amp; offices, from classic wooden venetians to smart motorised systems.
-          </p>
-          <div className="fade-up mt-9 flex flex-wrap gap-3 text-sm" style={{ animationDelay: "0.45s" }}>
-            <a href="#range" className="rounded-full bg-white px-9 py-3.5 font-medium text-deep transition hover:-translate-y-0.5 hover:bg-frost">
-              Explore the range
-            </a>
-            <Link href={`${featured}#quote`} className="rounded-full border border-white/60 bg-white/10 px-9 py-3.5 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
-              Get a Quote
-            </Link>
+        <div className="flex flex-1 items-center">
+          <div className="mx-auto w-full max-w-6xl px-5 pt-14 pb-10 md:pt-20">
+            <p className="fade-up mb-4 flex items-center gap-3 text-[11px] uppercase tracking-[0.25em] text-frost md:mb-5 md:text-xs md:tracking-[0.3em]">
+              <span className="h-px w-10 bg-frost" />
+              India&apos;s Largest &amp; #1 Window Blinds Brand
+            </p>
+            <h1 className="fade-up max-w-3xl text-4xl leading-[1.08] font-semibold sm:text-5xl md:text-7xl" style={{ animationDelay: "0.15s" }}>
+              Where light meets <span className="text-frost">design.</span>
+            </h1>
+            <p className="fade-up mt-5 max-w-lg text-base text-white/85 md:mt-6 md:text-lg" style={{ animationDelay: "0.3s" }}>
+              Premium window blinds for homes &amp; offices, from classic wooden venetians to smart motorised systems.
+            </p>
+            <div className="fade-up mt-7 flex flex-wrap gap-3 text-sm md:mt-9" style={{ animationDelay: "0.45s" }}>
+              <a href="#range" className="rounded-full bg-white px-9 py-3.5 font-medium text-deep transition hover:-translate-y-0.5 hover:bg-frost">
+                Explore the range
+              </a>
+              <Link href={`${featured}#quote`} className="rounded-full border border-white/60 bg-white/10 px-9 py-3.5 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
+                Get a Quote
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Glass stat bar */}
-        <div className="fade-up absolute inset-x-0 bottom-8 mx-auto w-full max-w-6xl px-5" style={{ animationDelay: "0.7s" }}>
-          <div className="grid grid-cols-2 gap-6 rounded-3xl border border-white/20 bg-white/10 px-6 py-5 backdrop-blur-md md:grid-cols-4">
+        {/* Glass stat bar (sits below the text, never on top of it) */}
+        <div className="fade-up mx-auto w-full max-w-6xl px-5 pb-6 md:pb-8" style={{ animationDelay: "0.7s" }}>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 rounded-3xl border border-white/20 bg-white/10 px-5 py-5 backdrop-blur-md md:grid-cols-4 md:gap-6 md:px-6">
             {[
               ["40 Years", "of textile heritage"],
               ["3+ Factories", "across India"],
@@ -80,7 +82,7 @@ export default function CollectionPage() {
               ["#1 Brand", "India's largest blinds maker"],
             ].map(([big, small]) => (
               <div key={big}>
-                <p className="text-xl font-semibold md:text-2xl">{big}</p>
+                <p className="text-lg font-semibold md:text-2xl">{big}</p>
                 <p className="text-xs text-white/75 md:text-sm">{small}</p>
               </div>
             ))}
@@ -215,7 +217,7 @@ export default function CollectionPage() {
       <FAQ items={collectionFaqs} />
 
       {/* 9. FINAL CTA: warm colour so it stands apart from the blue footer */}
-            {/* 9. FINAL CTA: arctic aurora night sky, so it stands apart from the blue footer */}
+      {/* 9. FINAL CTA: arctic aurora night sky, so it stands apart from the blue footer */}
       <section className="mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#04111d] via-[#0a2338] to-[#0d3350] px-6 py-20 text-center text-white">

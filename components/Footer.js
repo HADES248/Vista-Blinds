@@ -1,11 +1,62 @@
 import Link from "next/link";
 import { LOGO } from "../lib/site";
 
-// Address as shown in the original Vista footer
-const ADDRESS = "A-2, Loni Road Industrial Area, Site II opp, Mohan Nagar, Ghaziabad - 201007, Uttar Pradesh, India";
+
 // Exact map location (latitude, longitude) of the head office
 const LAT_LNG = "28.684312,77.382437";
 const MAP_SRC = `https://www.google.com/maps?ll=${LAT_LNG}&q=${LAT_LNG}&z=15&t=m&hl=en-US&output=embed`;
+
+
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/vistafashionsofficial",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V13h2.7v8z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Pinterest",
+    href: "https://in.pinterest.com/vistafashionsofficial/",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.7.2-2.5l1.3-5.5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.3 1 .5 1.8 1.5 1.8 1.8 0 3.1-1.9 3.1-4.6 0-2.4-1.7-4.1-4.1-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .9.3 1.9.8 2.4.1.1.1.2.1.4l-.3 1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.3-2.1-3.8 0-3.1 2.3-6 6.7-6 3.5 0 6.2 2.5 6.2 5.9 0 3.5-2.2 6.4-5.2 6.4-1 0-2-.6-2.4-1.2l-.7 2.7c-.3 1-.9 2-1.4 2.8A10 10 0 1 0 12 2z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/vistafashionsofficial/",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@vistafurnishing",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z" />
+      </svg>
+    ),
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/vista-furnishing/home/",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M5.2 3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM3.3 9h3.8v12H3.3zm6.2 0h3.6v1.6h.1A4 4 0 0 1 16.8 8c3.9 0 4.6 2.5 4.6 5.7V21h-3.8v-6.5c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9.5z" />
+      </svg>
+    ),
+  },
+];
+
 
 export default function Footer() {
   return (
@@ -49,10 +100,28 @@ export default function Footer() {
         <div className="mt-14 grid gap-10 border-t border-white/25 pt-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <img src={LOGO} alt="Vista Fashions" className="mb-4 h-12 w-auto" />
+
             <p className="max-w-sm text-white/90">
-              India&apos;s largest window blinds brand. Over 40 years of textile
+              India's largest window blinds brand. Over 40 years of textile
               and window-covering expertise.
             </p>
+
+            {/* Social Media Icons */}
+            <div className="mt-4 flex items-center gap-4">
+              {SOCIAL_LINKS.map(({ name, href, icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Vista Fashions on ${name}`}
+                  title={name}
+                  className="text-white/80 transition-colors duration-200 hover:text-accent"
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
