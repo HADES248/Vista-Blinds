@@ -3,17 +3,17 @@
 /* Arctic colour theme built around the Vista blue + default Next.js (Geist) font.
    `inline` makes Tailwind read the font variable correctly. */
 @theme inline {
-  /* Brand blue: rgb(1, 133, 205), same as the navbar. Everything else is built around it. */
+  /* Brand blue: rgb(1, 133, 205). Everything else is built around it. */
   --color-glacier: #0185cd;   /* MAIN brand blue (same as the navbar) */
   --color-ocean: #016aa6;     /* darker shade of the brand blue */
   --color-sky: #4db3e6;       /* lighter shade of the brand blue */
-  --color-deep: #05324e;      /* dark navy-blue for text */
-  --color-night: #021c2e;     /* darkest blue */
+  --color-deep: #05324e;      /* dark navy-blue for text and dark sections */
+  --color-night: #021c2e;     /* darkest blue (footer) */
   --color-frost: #8fd0f1;     /* light blue highlight */
   --color-ice-50: #f3f9fd;    /* page background */
   --color-ice-100: #e3f2fb;
   --color-ice-200: #c4e1f3;
-  --color-accent: #ffb43a;    /* warm accent, used sparingly (complements the blue) */
+  --color-accent: #ffb43a;   /* warm accent, used sparingly */
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
@@ -41,6 +41,13 @@ body {
   50%      { height: 100%; }
 }
 .blind-move { animation: blind-move 9s ease-in-out infinite; }
+
+/* Slow zoom on the hero photo */
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+.kenburns { animation: kenburns 22s ease-out both; }
 
 /* Gentle floating */
 @keyframes float {

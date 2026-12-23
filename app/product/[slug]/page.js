@@ -5,6 +5,8 @@ import Reveal from "../../../components/Reveal";
 import VideoPlayer from "../../../components/VideoPlayer";
 import QuoteForm from "../../../components/QuoteForm";
 import DealerFinder from "../../../components/DealerFinder";
+import FAQ from "../../../components/FAQ";
+import { bambergFaqs } from "../../../lib/faqs";
 import { products } from "../../../lib/products";
 
 // Tells Next.js which slugs exist so each product page is built ahead of time.
@@ -107,7 +109,7 @@ export default async function ProductPage({ params }) {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14">
           <Reveal>
             <div className="aspect-video overflow-hidden rounded-3xl bg-deep shadow-xl">
-              {/* Put your video at public/videos/product.mp4 */}
+              {/* Put your video at public/videos/product.mp4 (thumbnail: public/images/video-product.svg) */}
               <VideoPlayer
                 src="/videos/product.mp4"
                 poster="/images/video-product.svg"
@@ -122,6 +124,9 @@ export default async function ProductPage({ params }) {
           </Reveal>
         </div>
       </section>
+
+      {/* FAQ (helps users and SEO) */}
+      <FAQ items={bambergFaqs} eyebrow="Product FAQs" title="Questions about this blind" />
 
       {/* 5. DEDICATED GET A QUOTE */}
       <section id="quote" className="mx-auto max-w-4xl scroll-mt-24 px-5 py-24">

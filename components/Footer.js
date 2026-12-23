@@ -73,6 +73,16 @@ export default function Footer() {
               <li>Laminated Wooden Flooring</li>
               <li>Awnings &amp; Outdoor Umbrellas</li>
               <li>Curtain Tracks &amp; Rods</li>
+              <li>
+                <a
+                  href="https://vistafashions.com/tracks-and-rods/automatic-fire-curtain-system/"
+                  target="_blank"
+                  rel="noopener"
+                  className="hover:text-accent"
+                >
+                  Fire Curtains <span className="ml-1 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-deep uppercase">New</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

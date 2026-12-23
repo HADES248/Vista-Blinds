@@ -2,13 +2,36 @@
 
 import { useState } from "react";
 
-// Shows a thumbnail (poster) with a play button.
-// When clicked, it swaps to the real video and starts playing.
-//   src    = the video file, e.g. "/videos/showcase.mp4"
-//   poster = the thumbnail image, e.g. "/images/video-showcase.svg"
-//   title  = short description (for screen readers)
-export default function VideoPlayer({ src, poster, title }) {
+// Shows a thumbnail with a play button. When clicked, it loads the real video.
+// Use ONE of these two ways:
+//   1) Your own file:   <VideoPlayer src="/videos/x.mp4" poster="/images/x.svg" title="..." />
+//   2) A YouTube video: <VideoPlayer youtubeId="48SV5euB44E" title="..." />
+export default function VideoPlayer({ src, poster, youtubeId, title }) {
   const [playing, setPlaying] = useState(false);
+
+  // For YouTube we use the video's own thumbnail (biggest size first)
+  const [thumb, setThumb] = useState(
+    youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg` : poster
+  );
+
+  function handleThumbLoad(e) {
+    // If YouTube has no big thumbnail it sends a tiny placeholder: use the smaller one instead
+    if (youtubeId && e.target.naturalWidth < 400) {
+      setThumb(`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`);
+    }
+  }
+
+  if (playing && youtubeId) {
+    return (
+      <iframe
+        className="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    );
+  }
 
   if (playing) {
     return <video src={src} controls autoPlay playsInline className="h-full w-full object-cover" />;
@@ -21,7 +44,13 @@ export default function VideoPlayer({ src, poster, title }) {
       aria-label={`Play video: ${title}`}
       className="group relative block h-full w-full cursor-pointer"
     >
-      <img src={poster} alt="" className="h-full w-full object-cover" />
+      <img
+        src={thumb}
+        alt=""
+        onLoad={handleThumbLoad}
+        onError={() => youtubeId && setThumb(`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`)}
+        className="h-full w-full object-cover"
+      />
       <span className="absolute inset-0 bg-night/20 transition group-hover:bg-night/5" />
       <span className="absolute inset-0 flex items-center justify-center">
         {/* pulsing ring */}

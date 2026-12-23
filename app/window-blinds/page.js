@@ -1,20 +1,23 @@
 import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import VideoPlayer from "../../components/VideoPlayer";
+import FAQ from "../../components/FAQ";
+import ProjectGallery from "../../components/ProjectGallery";
+import FireCurtainBanner from "../../components/FireCurtainBanner";
+import { collectionFaqs } from "../../lib/faqs";
 import { BlindsIcon, LightControlIcon, PrivacyIcon, EnergyIcon } from "../../components/Icons";
-
 
 // Blind types listed on the live Vista page.
 // To show a photo, put a file in public/images and set image: "/images/roller.jpg"
 const blinds = [
-  { name: "Roller Blinds", text: "Clean, minimal and easy to operate.", image: "" },
-  { name: "Sheer Dimout (Zebra)", text: "Alternating bands for adjustable light.", image: "" },
-  { name: "Wooden Venetian", text: "Natural warmth for classic interiors.", image: "" },
-  { name: "Cellular Blinds", text: "Honeycomb structure for soft, filtered light.", image: "" },
-  { name: "Aluminium Venetian", text: "Slim slats with crisp, modern lines.", image: "" },
-  { name: "Roman Blinds", text: "Soft fabric folds with an elegant drape.", image: "" },
-  { name: "S-Contour Blinds", text: "A flowing, curved profile.", image: "" },
-  { name: "Vertical Blinds", text: "Ideal for wide windows and doors.", image: "" },
+  { name: "Roller Blinds", text: "Clean, minimal and easy to operate.", image: "https://vistafashions.com/wp-content/uploads/2025/07/Screen-Mellow_ML-06-Black_V2-scaled.jpg" },
+  { name: "Sheer Dimout (Zebra)", text: "Alternating bands for adjustable light.", image: "https://vistafashions.com/wp-content/uploads/2025/07/Sheer-Cosmos-SDCS-05.png" },
+  { name: "Wooden Venetian", text: "Natural warmth for classic interiors.", image: "https://vistafashions.com/wp-content/uploads/2025/07/Wooden-Blind-Cover-Image.jpg" },
+  { name: "Cellular Blinds", text: "Honeycomb structure for soft, filtered light.", image: "https://vistafashions.com/wp-content/uploads/2025/07/CLIFF-03-1-scaled-e1751631561251.jpg" },
+  { name: "Aluminium Venetian", text: "Slim slats with crisp, modern lines.", image: "https://vistafashions.com/wp-content/uploads/2024/03/Aluminium-Blinds-midjourney-3.webp" },
+  { name: "Roman Blinds", text: "Soft fabric folds with an elegant drape.", image: "https://vistafashions.com/wp-content/uploads/2024/05/Untitled-design-2024-05-03T164320.102.png" },
+  { name: "S-Contour Blinds", text: "A flowing, curved profile.", image: "https://vistafashions.com/wp-content/uploads/2024/03/4.webp" },
+  { name: "Vertical Blinds", text: "Ideal for wide windows and doors.", image: "https://vistafashions.com/wp-content/uploads/2024/09/1-5.jpg" },
 ];
 
 // "Features of Vista Window Blinds" from the live page
@@ -27,59 +30,60 @@ const features = [
 
 const featured = "/product/roller-blinds-blackout-bamberg-bamberg-01";
 
+// The factory video on YouTube. To change it, replace the ID (the part after "v=" in the video link).
+const FACTORY_VIDEO_ID = "48SV5euB44E";
+
 export default function CollectionPage() {
   const marqueeItems = [...blinds, ...blinds]; // doubled so the loop is seamless
 
   return (
     <>
-      {/* 1. HERO with an animated blind */}
-      <section className="relative overflow-hidden bg-linear-to-br from-ocean via-glacier to-sky text-white">
-        {/* Put a short loop at public/videos/hero.mp4 to enable the video */}
-        <video autoPlay muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover opacity-30">
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
+      {/* 1. PREMIUM HERO: full-bleed photo.
+          Put your photo at public/images/hero.jpg. Until then the illustration in hero-fallback.svg shows. */}
+      <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden text-white">
+        <div
+          className="kenburns absolute inset-0 -z-20 bg-cover bg-position-[75%_center] md:bg-center"
+          style={{ backgroundImage: "url('/images/hero.jpeg'), url('/images/hero-fallback.svg')" }}
+        />
+        {/* dark overlays keep the text readable on any photo */}
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/90 via-night/55 to-night/10" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-night/80 via-transparent to-night/30" />
 
-        {/* Soft glowing circles */}
-        <div className="float absolute -top-24 -left-24 h-96 w-96 rounded-full bg-frost/20 blur-3xl" />
-        <div className="float absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-sky/30 blur-3xl" style={{ animationDelay: "2s" }} />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:min-h-[85vh] md:grid-cols-2">
-          <div>
-            <p className="fade-up mb-4 text-xs uppercase tracking-[0.25em] text-ice-100">
-              India&apos;s Largest &amp; #1 Window Blinds Brand
-            </p>
-            <h1 className="fade-up mb-6 text-4xl leading-tight font-semibold md:text-6xl" style={{ animationDelay: "0.15s" }}>
-              Premium window blinds for homes &amp; offices.
-            </h1>
-            <p className="fade-up mb-8 max-w-md text-white/90" style={{ animationDelay: "0.3s" }}>
-              Explore Vista&apos;s full range, from classic wooden venetians to smart motorised systems.
-            </p>
-            <div className="fade-up flex flex-wrap gap-3 text-sm" style={{ animationDelay: "0.45s" }}>
-              <a href="#range" className="rounded-full bg-white px-8 py-3 font-medium text-deep transition hover:-translate-y-0.5 hover:bg-frost">
-                Explore the range
-              </a>
-              <Link href={featured} className="rounded-full border border-white/70 px-8 py-3 transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
-                Featured blind
-              </Link>
-            </div>
+        <div className="mx-auto w-full max-w-6xl px-5 pt-20 pb-40">
+          <p className="fade-up mb-5 flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-frost">
+            <span className="h-px w-10 bg-frost" />
+            India&apos;s Largest &amp; #1 Window Blinds Brand
+          </p>
+          <h1 className="fade-up max-w-3xl text-5xl leading-[1.05] font-semibold md:text-7xl" style={{ animationDelay: "0.15s" }}>
+            Where light meets <span className="text-frost">design.</span>
+          </h1>
+          <p className="fade-up mt-6 max-w-lg text-lg text-white/85" style={{ animationDelay: "0.3s" }}>
+            Premium window blinds for homes &amp; offices, from classic wooden venetians to smart motorised systems.
+          </p>
+          <div className="fade-up mt-9 flex flex-wrap gap-3 text-sm" style={{ animationDelay: "0.45s" }}>
+            <a href="#range" className="rounded-full bg-white px-9 py-3.5 font-medium text-deep transition hover:-translate-y-0.5 hover:bg-frost">
+              Explore the range
+            </a>
+            <Link href={`${featured}#quote`} className="rounded-full border border-white/60 bg-white/10 px-9 py-3.5 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
+              Get a Quote
+            </Link>
           </div>
+        </div>
 
-          {/* Animated window: the blind slowly lowers and rises */}
-          <div className="fade-up mx-auto w-full max-w-sm" style={{ animationDelay: "0.3s" }}>
-            <div className="rounded-3xl border border-white/30 bg-white/10 p-4 shadow-2xl backdrop-blur">
-              <div className="relative h-80 overflow-hidden rounded-2xl bg-linear-to-b from-frost via-ice-100 to-white md:h-96">
-                {/* sun */}
-                <div className="absolute top-8 right-8 h-14 w-14 rounded-full bg-yellow-100/90 blur-sm" />
-                {/* the blind */}
-                <div
-                  className="blind-move absolute top-0 left-0 w-full border-b-4 border-ocean bg-ocean"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(to bottom, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 2px, transparent 2px, transparent 14px)",
-                  }}
-                />
+        {/* Glass stat bar */}
+        <div className="fade-up absolute inset-x-0 bottom-8 mx-auto w-full max-w-6xl px-5" style={{ animationDelay: "0.7s" }}>
+          <div className="grid grid-cols-2 gap-6 rounded-3xl border border-white/20 bg-white/10 px-6 py-5 backdrop-blur-md md:grid-cols-4">
+            {[
+              ["40 Years", "of textile heritage"],
+              ["3+ Factories", "across India"],
+              ["1990s", "First to bring blinds to India"],
+              ["#1 Brand", "India's largest blinds maker"],
+            ].map(([big, small]) => (
+              <div key={big}>
+                <p className="text-xl font-semibold md:text-2xl">{big}</p>
+                <p className="text-xs text-white/75 md:text-sm">{small}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -95,24 +99,7 @@ export default function CollectionPage() {
         </div>
       </section>
 
-      {/* 3. TRUST STRIP (facts from the brief) */}
-      <section className="bg-glacier py-12 text-center text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["40 Years", "of textile heritage"],
-            ["3+ Factories", "across India"],
-            ["1990s", "First to bring blinds to India"],
-            ["#1 Brand", "India's largest blinds maker"],
-          ].map(([big, small], i) => (
-            <Reveal key={big} delay={i * 100}>
-              <h3 className="text-2xl font-semibold text-white">{big}</h3>
-              <p className="text-sm text-white/80">{small}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. THE RANGE */}
+      {/* 3. THE RANGE */}
       <section id="range" className="mx-auto max-w-6xl px-5 py-24">
         <Reveal>
           <p className="mb-3 text-xs uppercase tracking-[0.25em] text-glacier">The Collection</p>
@@ -146,6 +133,11 @@ export default function CollectionPage() {
         </div>
       </section>
 
+      {/* 4. FIRE CURTAINS (new launch, links to Vista's page) */}
+      <Reveal>
+        <FireCurtainBanner />
+      </Reveal>
+
       {/* 5. FEATURES */}
       <section className="bg-ice-100 py-24">
         <div className="mx-auto max-w-6xl px-5">
@@ -158,7 +150,7 @@ export default function CollectionPage() {
               <Reveal key={title} delay={i * 100}>
                 <div className="group h-full rounded-3xl bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg">
                   <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-ice-100 text-glacier transition duration-300 group-hover:bg-glacier group-hover:text-white">
-                    <Icon className="h-9 w-9" />
+                    <Icon />
                   </div>
                   <h3 className="mb-2 text-lg font-semibold">{title}</h3>
                   <p className="text-sm text-deep/70">{text}</p>
@@ -169,38 +161,85 @@ export default function CollectionPage() {
         </div>
       </section>
 
-      {/* 6. VIDEO */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:gap-14">
+      {/* 6. FACTORY VIDEO (YouTube) */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-[1fr_1.2fr] md:gap-14">
         <Reveal>
-          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-glacier">See it in action</p>
-          <h2 className="mb-4 text-3xl font-semibold md:text-4xl">Watch a Vista blind come to life</h2>
-          <p className="text-deep/70">A short film showing how a blind looks, moves and controls light in a real room.</p>
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-glacier">Inside Vista</p>
+          <h2 className="mb-4 text-3xl font-semibold md:text-4xl">See how Vista is made</h2>
+          <p className="mb-6 text-deep/70">
+            Step inside the manufacturing unit where Vista&apos;s home furnishings are made, from fabric to finished product.
+          </p>
+          <dl className="mb-6 grid grid-cols-3 gap-4 text-sm">
+            {[
+              ["2.5 lakh", "sq ft facility"],
+              ["80+", "wide-width looms"],
+              ["64,000", "sq ft cut & sew"],
+            ].map(([big, small]) => (
+              <div key={small} className="rounded-2xl border border-ice-200 bg-white p-4">
+                <dt className="text-xl font-semibold text-glacier">{big}</dt>
+                <dd className="text-xs text-deep/60">{small}</dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            href="https://www.youtube.com/@vistafurnishing"
+            target="_blank"
+            rel="noopener"
+            className="text-sm font-medium text-glacier hover:underline"
+          >
+            More on the Vista Furnishing YouTube channel &rarr;
+          </a>
         </Reveal>
         <Reveal delay={150}>
           <div className="aspect-video overflow-hidden rounded-3xl bg-deep shadow-xl">
-            {/* Put your video at public/videos/showcase.mp4 */}
-            <VideoPlayer
-              src="/videos/showcase.mp4"
-              poster="/images/video-showcase.svg"
-              title="Vista blinds in action"
-            />
+            <VideoPlayer youtubeId={FACTORY_VIDEO_ID} title="The making of premium home furnishings in Vista's manufacturing unit" />
           </div>
         </Reveal>
       </section>
 
-      {/* 7. FINAL CTA */}
+      {/* 7. PROJECT IMAGE BANK (concept projects) */}
+      <section className="bg-ice-100 py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <p className="mb-3 text-xs uppercase tracking-[0.25em] text-glacier">Inspiration</p>
+            <h2 className="mb-3 text-3xl font-semibold md:text-5xl">Vista blinds in real spaces</h2>
+            <p className="mb-10 max-w-xl text-deep/70">
+              A look at how different blinds can work in homes, offices and hotels. Concept projects shown for inspiration.
+            </p>
+          </Reveal>
+          <ProjectGallery />
+        </div>
+      </section>
+
+      {/* 8. FAQ */}
+      <FAQ items={collectionFaqs} />
+
+      {/* 9. FINAL CTA: warm colour so it stands apart from the blue footer */}
+            {/* 9. FINAL CTA: arctic aurora night sky, so it stands apart from the blue footer */}
       <section className="mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <div className="rounded-3xl bg-linear-to-br from-ocean via-glacier to-sky px-6 py-16 text-center text-white">
-            <h2 className="mb-3 text-3xl font-semibold md:text-4xl">Turn your vision into reality</h2>
-            <p className="mb-8 text-ice-100">Start with our blackout roller blind, then request a quote or find a dealer.</p>
-            <div className="flex flex-wrap justify-center gap-3 text-sm">
-              <Link href={`${featured}#quote`} className="rounded-full bg-white px-8 py-3 font-medium text-deep transition hover:-translate-y-0.5">
-                Get a Quote
-              </Link>
-              <Link href={`${featured}#dealer`} className="rounded-full border border-white/70 px-8 py-3 transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
-                Find a Dealer Near You
-              </Link>
+          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#04111d] via-[#0a2338] to-[#0d3350] px-6 py-20 text-center text-white">
+            {/* aurora glows */}
+            <div className="pointer-events-none absolute -top-6 -left-10 h-40 w-136 -rotate-6 rounded-full bg-[#2ee6a8]/45 blur-3xl" />
+            <div className="pointer-events-none absolute -top-10 -right-10 h-36 w-120 rotate-6 rounded-full bg-[#7b6bff]/45 blur-3xl" />
+            <div className="pointer-events-none absolute top-10 left-1/3 h-32 w-104 rounded-full bg-[#4dd3ff]/35 blur-3xl" />
+            {/* tiny snow dots */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-25"
+              style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1.5px)", backgroundSize: "48px 48px" }}
+            />
+
+            <div className="relative">
+              <h2 className="mb-3 text-3xl font-semibold md:text-5xl">Turn your vision into reality</h2>
+              <p className="mx-auto mb-9 max-w-xl text-white/80">Start with our blackout roller blind, then request a quote or find a dealer.</p>
+              <div className="flex flex-wrap justify-center gap-3 text-sm">
+                <Link href={`${featured}#quote`} className="rounded-full bg-white px-8 py-3 font-medium text-deep transition hover:-translate-y-0.5 hover:bg-frost">
+                  Get a Quote
+                </Link>
+                <Link href={`${featured}#dealer`} className="rounded-full border border-white/70 px-8 py-3 font-medium transition hover:-translate-y-0.5 hover:bg-white hover:text-deep">
+                  Find a Dealer Near You
+                </Link>
+              </div>
             </div>
           </div>
         </Reveal>

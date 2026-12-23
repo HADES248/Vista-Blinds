@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06202f"/><stop offset="0.55" stop-color="#0c3652"/><stop offset="1" stop-color="#145a82"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.5" stop-color="#d9efff"/><stop offset="1" stop-color="#9fd3f2"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d4"/><stop offset="1" stop-color="#d3c6ac"/></linearGradient>
+    <linearGradient id="beam" x1="0.5" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2536"/><stop offset="1" stop-color="#020f18"/></linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.38" r="0.6"><stop offset="0" stop-color="#ffe9b8" stop-opacity="0.45"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft2"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <!-- floor -->
+  <rect y="820" width="1920" height="260" fill="url(#floor)"/>
+  <rect y="818" width="1920" height="3" fill="#fff" opacity="0.08"/>
+  <!-- window frame + glass -->
+  <rect x="1090" y="130" width="530" height="660" rx="6" fill="#031621"/>
+  <rect x="1110" y="150" width="490" height="620" fill="url(#glass)"/>
+  <rect x="1352" y="150" width="6" height="620" fill="#031621" opacity="0.8"/>
+  <rect x="1110" y="455" width="490" height="6" fill="#031621" opacity="0.8"/>
+  <!-- distant skyline -->
+  <g fill="#7fb6d8" opacity="0.5"><rect x="1130" y="640" width="60" height="130"/><rect x="1200" y="600" width="50" height="170"/><rect x="1262" y="660" width="70" height="110"/><rect x="1450" y="620" width="55" height="150"/><rect x="1515" y="665" width="70" height="105"/></g>
+  <!-- roller blind, partly lowered -->
+  <rect x="1110" y="150" width="490" height="230" fill="url(#fabric)"/>
+  <rect x="1130" y="190" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="206" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="222" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="238" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="254" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="270" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="286" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="302" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="318" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="334" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="350" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="366" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="382" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="398" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="414" width="450" height="2" fill="#fff" opacity="0.35"/><rect x="1130" y="430" width="450" height="2" fill="#fff" opacity="0.35"/>
+  <rect x="1110" y="374" width="490" height="10" rx="3" fill="#b9aa8d"/>
+  <rect x="1110" y="384" width="490" height="22" fill="#000" opacity="0.18" filter="url(#soft2)"/>
+  <rect x="1100" y="136" width="510" height="22" rx="8" fill="#e8e0cf"/>
+  <!-- light beams to the floor -->
+  <polygon points="1110,395 1600,395 1230,1010 380,1010" fill="url(#beam)" filter="url(#soft)"/>
+  <polygon points="1110,395 1355,395 880,1010 520,1010" fill="url(#beam)" opacity="0.7" filter="url(#soft)"/>
+  <!-- light patch on floor -->
+  <polygon points="520,880 1130,880 1240,985 400,985" fill="#fff3d6" opacity="0.13" filter="url(#soft2)"/>
+  <!-- sideboard -->
+  <rect x="1020" y="740" width="640" height="14" rx="3" fill="#0f3a55"/>
+  <rect x="1030" y="754" width="620" height="76" fill="#0a2b40"/>
+  <rect x="1050" y="830" width="12" height="38" fill="#0a2b40"/><rect x="1620" y="830" width="12" height="38" fill="#0a2b40"/>
+  <!-- vase with branches -->
+  <path d="M1540 740 C1520 700 1520 660 1536 640 L1560 640 C1576 660 1576 700 1556 740 Z" fill="#031621"/>
+  <g stroke="#031621" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M1548 640 C1540 560 1500 500 1470 470"/><path d="M1548 640 C1556 560 1580 510 1610 480"/><path d="M1548 640 C1548 570 1548 520 1552 470"/>
+  </g>
+  <g fill="#031621"><ellipse cx="1470" cy="470" rx="10" ry="22" transform="rotate(-30 1470 470)"/><ellipse cx="1610" cy="480" rx="10" ry="22" transform="rotate(30 1610 480)"/><ellipse cx="1552" cy="466" rx="10" ry="22"/></g>
+  <!-- floor lamp -->
+  <rect x="930" y="520" width="6" height="300" fill="#031621"/>
+  <path d="M900 520 L966 520 L950 450 L916 450 Z" fill="#ffe9b8" opacity="0.9"/>
+  <ellipse cx="933" cy="448" rx="17" ry="4" fill="#ffe9b8"/>
+</svg>
