@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "../../components/Reveal";
 import VideoPlayer from "../../components/VideoPlayer";
 import FAQ from "../../components/FAQ";
@@ -33,6 +34,13 @@ const featured = "/product/roller-blinds-blackout-bamberg-bamberg-01";
 // The factory video on YouTube. To change it, replace the ID (the part after "v=" in the video link).
 const FACTORY_VIDEO_ID = "48SV5euB44E";
 
+export const metadata = {
+  title: "Window Blinds",
+  description:
+    "Explore Vista's range of window blinds - roller, sheer, wooden, aluminium and more. Made in India's largest blinds factory.",
+  alternates: { canonical: "/window-blinds" },
+};
+
 export default function CollectionPage() {
   const marqueeItems = [...blinds, ...blinds]; // doubled so the loop is seamless
 
@@ -41,10 +49,16 @@ export default function CollectionPage() {
       {/* 1. PREMIUM HERO: full-bleed photo.
           Put your photo at public/images/hero.jpg. Until then the illustration in hero-fallback.svg shows. */}
       <section className="relative isolate flex min-h-[88vh] flex-col overflow-hidden text-white">
-        <div
-          className="kenburns absolute inset-0 -z-20 bg-cover bg-position-[75%_center] md:bg-center"
-          style={{ backgroundImage: "url('/images/hero.jpeg'), url('/images/hero-fallback.svg')" }}
-        />
+        <div className="kenburns absolute inset-0 -z-20">
+          <Image
+            src="/images/hero.jpeg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[75%_center] md:object-center"
+          />
+        </div>
         {/* dark overlays keep the text readable on any photo */}
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/90 via-night/55 to-night/10" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-night/80 via-transparent to-night/30" />
@@ -113,9 +127,16 @@ export default function CollectionPage() {
           {blinds.map((b, i) => (
             <Reveal key={b.name} delay={(i % 4) * 100}>
               <article className="group h-full overflow-hidden rounded-3xl border border-ice-200 bg-white transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <div className="flex h-52 items-center justify-center overflow-hidden bg-linear-to-br from-ice-200 to-frost text-xs uppercase tracking-widest">
+                <div className="relative flex h-52 items-center justify-center overflow-hidden bg-linear-to-br from-ice-200 to-frost text-xs uppercase tracking-widest">
                   {b.image ? (
-                    <img src={b.image} alt={b.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                    <Image
+                      src={b.image}
+                      alt={b.name}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-110"
+                    />
                   ) : (
                     "Add image"
                   )}

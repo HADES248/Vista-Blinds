@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image"
 import { LOGO } from "../lib/site";
 
 
@@ -99,7 +100,7 @@ export default function Footer() {
         {/* Links */}
         <div className="mt-14 grid gap-10 border-t border-white/25 pt-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <img src={LOGO} alt="Vista Fashions" className="mb-4 h-12 w-auto" />
+            <Image src={LOGO} alt="Vista Fashions" width={131} height={48} unoptimized className="mb-4 h-12 w-auto" />
 
             <p className="max-w-sm text-white/90">
               India's largest window blinds brand. Over 40 years of textile

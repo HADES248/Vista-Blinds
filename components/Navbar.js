@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image"
 import { useState } from "react";
-
 import { LOGO } from "../lib/site";
 
 const links = [
@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-glacier text-white shadow-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link href="/window-blinds">
-          <img src={LOGO} alt="Vista Fashions" className="h-10 w-auto md:h-12" />
+          <Image src={LOGO} alt="Vista Fashions" width={131} height={48} priority unoptimized className="h-10 w-auto md:h-12" />
         </Link>
 
         {/* Desktop links */}
@@ -43,6 +43,7 @@ export default function Navbar() {
           className="text-2xl md:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? "\u2715" : "\u2630"}
         </button>

@@ -15,7 +15,6 @@
   --color-ice-200: #c4e1f3;
   --color-accent: #ffb43a;   /* warm accent, used sparingly */
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
 }
 
 html {

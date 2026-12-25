@@ -47,6 +47,7 @@ export default function VideoPlayer({ src, poster, youtubeId, title }) {
       <img
         src={thumb}
         alt=""
+        loading="lazy"
         onLoad={handleThumbLoad}
         onError={() => youtubeId && setThumb(`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`)}
         className="h-full w-full object-cover"

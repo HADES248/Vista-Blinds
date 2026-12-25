@@ -8,10 +8,28 @@ import DealerFinder from "../../../components/DealerFinder";
 import FAQ from "../../../components/FAQ";
 import { bambergFaqs } from "../../../lib/faqs";
 import { products } from "../../../lib/products";
+import { SITE_URL } from "../../../lib/site";
 
 // Tells Next.js which slugs exist so each product page is built ahead of time.
 export function generateStaticParams() {
   return Object.keys(products).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const product = products[slug];
+  if (!product) return {};
+  return {
+    title: product.name,
+    description: product.intro,
+    alternates: { canonical: `/product/${slug}` },
+    openGraph: {
+      title: product.name,
+      description: product.intro,
+      url: `/product/${slug}`,
+      images: [{ url: product.photos[0], alt: product.name }],
+    },
+  };
 }
 
 export default async function ProductPage({ params }) {
@@ -19,8 +37,29 @@ export default async function ProductPage({ params }) {
   const product = products[slug];
   if (!product) notFound();
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.intro,
+      image: product.photos.map((p) => `${SITE_URL}${p}`),
+      category: product.category,
+      brand: { "@type": "Brand", name: "Vista Fashions" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Window Blinds", item: `${SITE_URL}/window-blinds` },
+        { "@type": "ListItem", position: 2, name: product.name, item: `${SITE_URL}/product/${slug}` },
+      ],
+    },
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Breadcrumb */}
       <div className="mx-auto max-w-6xl px-5 py-5 text-sm text-deep/60">
         <Link href="/window-blinds" className="hover:text-glacier">Window Blinds</Link>

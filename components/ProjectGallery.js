@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { projects, projectCategories } from "../lib/projects";
 
 // Tile heights, to give the grid a "masonry" look
@@ -25,11 +26,10 @@ export default function ProjectGallery() {
           <button
             key={c}
             onClick={() => setFilter(c)}
-            className={`rounded-full border px-5 py-2 text-sm transition ${
-              filter === c
+            className={`rounded-full border px-5 py-2 text-sm transition ${filter === c
                 ? "border-glacier bg-glacier text-white"
                 : "border-ice-200 bg-white hover:border-glacier hover:text-glacier"
-            }`}
+              }`}
           >
             {c}
           </button>
@@ -44,10 +44,13 @@ export default function ProjectGallery() {
             className={`group relative mb-5 break-inside-avoid overflow-hidden rounded-3xl ${heights[p.size]}`}
           >
             {p.image ? (
-              <img
+              <Image
                 src={p.image}
                 alt={`${p.blind} in ${p.title}`}
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                fill
+                unoptimized={p.image.startsWith("http")}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition duration-700 group-hover:scale-110"
               />
             ) : (
               <div className={`relative h-full w-full bg-linear-to-br ${tints[p.category]} transition duration-700 group-hover:scale-110`}>
